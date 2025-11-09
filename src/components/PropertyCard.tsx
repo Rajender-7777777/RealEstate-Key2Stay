@@ -71,7 +71,7 @@ export default function PropertyCard({ property, onClick }: PropertyCardProps) {
         <div className="flex items-center justify-between pt-4 border-t">
           <div>
             <div className="text-2xl font-bold text-blue-600">
-              ${property.price.toLocaleString()}
+              ₹{property.price.toLocaleString()}
             </div>
             <div className="text-xs text-gray-500 capitalize">{property.status}</div>
           </div>

@@ -133,7 +133,7 @@ export default function MyPropertiesPage({ onViewProperty }: MyPropertiesPagePro
                         </div>
                         <div>
                           <span className="text-gray-500">Price:</span>
-                          <p className="font-medium">${property.price.toLocaleString()}</p>
+                          <p className="font-medium">₹{property.price.toLocaleString()}</p>
                         </div>
                         <div>
                           <span className="text-gray-500">Location:</span>

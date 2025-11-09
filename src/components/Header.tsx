@@ -34,7 +34,7 @@ export default function Header({ currentPage, onNavigate }: HeaderProps) {
                 className="flex items-center space-x-2 text-xl font-bold text-gray-900 hover:text-blue-600 transition"
               >
                 <Home size={24} />
-                <span>RealEstate</span>
+                <span>key2stay</span>
               </button>
 
               <nav className="hidden md:flex space-x-4">

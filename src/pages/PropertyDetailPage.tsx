@@ -125,7 +125,7 @@ export default function PropertyDetailPage({ property, onBack }: PropertyDetailP
               </div>
               <div className="text-right">
                 <div className="text-4xl font-bold text-blue-600">
-                  ${property.price.toLocaleString()}
+                  ₹{property.price.toLocaleString()}
                 </div>
                 <div className="text-gray-500 text-sm capitalize mt-1">{property.status}</div>
               </div>
@@ -180,7 +180,7 @@ export default function PropertyDetailPage({ property, onBack }: PropertyDetailP
                           </p>
                           {record.sale_price && (
                             <p className="font-medium text-gray-900">
-                              Sale Price: ${record.sale_price.toLocaleString()}
+                              Sale Price: ₹{record.sale_price.toLocaleString()}
                             </p>
                           )}
                           {record.was_verified && (
