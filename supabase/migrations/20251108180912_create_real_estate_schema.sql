@@ -138,11 +138,13 @@ CREATE INDEX IF NOT EXISTS tour_requests_requester_id_idx ON tour_requests(reque
 CREATE INDEX IF NOT EXISTS tour_requests_owner_id_idx ON tour_requests(owner_id);
 
 -- RLS Policies for profiles
+DROP POLICY IF EXISTS "Users can view all profiles" ON profiles;
 CREATE POLICY "Users can view all profiles"
   ON profiles FOR SELECT
   TO authenticated
   USING (true);
 
+DROP POLICY IF EXISTS "Users can update own profile" ON profiles;
 CREATE POLICY "Users can update own profile"
   ON profiles FOR UPDATE
   TO authenticated
@@ -150,21 +152,25 @@ CREATE POLICY "Users can update own profile"
   WITH CHECK (auth.uid() = id);
 
 -- RLS Policies for properties
+DROP POLICY IF EXISTS "Anyone can view verified available properties" ON properties;
 CREATE POLICY "Anyone can view verified available properties"
   ON properties FOR SELECT
   USING (is_verified = true OR owner_id = auth.uid());
 
+DROP POLICY IF EXISTS "Users can create their own properties" ON properties;
 CREATE POLICY "Users can create their own properties"
   ON properties FOR INSERT
   TO authenticated
   WITH CHECK (auth.uid() = owner_id);
 
+DROP POLICY IF EXISTS "Users can update own properties" ON properties;
 CREATE POLICY "Users can update own properties"
   ON properties FOR UPDATE
   TO authenticated
   USING (auth.uid() = owner_id)
   WITH CHECK (auth.uid() = owner_id);
 
+DROP POLICY IF EXISTS "Admins can update any property for verification" ON properties;
 CREATE POLICY "Admins can update any property for verification"
   ON properties FOR UPDATE
   TO authenticated
@@ -176,22 +182,26 @@ CREATE POLICY "Admins can update any property for verification"
     )
   );
 
+DROP POLICY IF EXISTS "Users can delete own properties" ON properties;
 CREATE POLICY "Users can delete own properties"
   ON properties FOR DELETE
   TO authenticated
   USING (auth.uid() = owner_id);
 
 -- RLS Policies for ownership_history
+DROP POLICY IF EXISTS "Anyone can view ownership history" ON ownership_history;
 CREATE POLICY "Anyone can view ownership history"
   ON ownership_history FOR SELECT
   USING (true);
 
+DROP POLICY IF EXISTS "System can create ownership history" ON ownership_history;
 CREATE POLICY "System can create ownership history"
   ON ownership_history FOR INSERT
   TO authenticated
   WITH CHECK (true);
 
 -- RLS Policies for tour_requests
+DROP POLICY IF EXISTS "Users can view tour requests they're involved in" ON tour_requests;
 CREATE POLICY "Users can view tour requests they're involved in"
   ON tour_requests FOR SELECT
   TO authenticated
@@ -200,11 +210,13 @@ CREATE POLICY "Users can view tour requests they're involved in"
     auth.uid() = owner_id
   );
 
+DROP POLICY IF EXISTS "Users can create tour requests" ON tour_requests;
 CREATE POLICY "Users can create tour requests"
   ON tour_requests FOR INSERT
   TO authenticated
   WITH CHECK (auth.uid() = requester_id);
 
+DROP POLICY IF EXISTS "Property owners can update tour request status" ON tour_requests;
 CREATE POLICY "Property owners can update tour request status"
   ON tour_requests FOR UPDATE
   TO authenticated
@@ -294,20 +306,24 @@ VALUES ('property-images', 'property-images', true)
 ON CONFLICT (id) DO NOTHING;
 
 -- Storage policies
+DROP POLICY IF EXISTS "Anyone can view property images" ON storage.objects;
 CREATE POLICY "Anyone can view property images"
   ON storage.objects FOR SELECT
   USING (bucket_id = 'property-images');
 
+DROP POLICY IF EXISTS "Authenticated users can upload property images" ON storage.objects;
 CREATE POLICY "Authenticated users can upload property images"
   ON storage.objects FOR INSERT
   TO authenticated
   WITH CHECK (bucket_id = 'property-images');
 
+DROP POLICY IF EXISTS "Users can update own property images" ON storage.objects;
 CREATE POLICY "Users can update own property images"
   ON storage.objects FOR UPDATE
   TO authenticated
   USING (bucket_id = 'property-images' AND auth.uid()::text = (storage.foldername(name))[1]);
 
+DROP POLICY IF EXISTS "Users can delete own property images" ON storage.objects;
 CREATE POLICY "Users can delete own property images"
   ON storage.objects FOR DELETE
   TO authenticated

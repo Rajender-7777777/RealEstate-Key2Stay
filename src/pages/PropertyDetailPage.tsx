@@ -61,9 +61,10 @@ export default function PropertyDetailPage({ property, onBack }: PropertyDetailP
   };
 
   const images = property.images?.length
-    ? property.images.map(
-        (img) =>
-          `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/property-images/${img}`
+    ? property.images.map((img) =>
+        img.startsWith('http')
+          ? img
+          : `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/property-images/${img}`
       )
     : ['https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1200'];
 

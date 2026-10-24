@@ -8,7 +8,9 @@ type PropertyCardProps = {
 
 export default function PropertyCard({ property, onClick }: PropertyCardProps) {
   const imageUrl = property.images?.[0]
-    ? `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/property-images/${property.images[0]}`
+    ? (property.images[0].startsWith('http')
+        ? property.images[0]
+        : `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/property-images/${property.images[0]}`)
     : 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800';
 
   return (
